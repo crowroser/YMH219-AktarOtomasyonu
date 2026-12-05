@@ -45,7 +45,7 @@ public class SuppliersForm : BaseForm
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill };
         buttons.Controls.Add(UiHelper.Button("Ekle", async (_, _) => await AddAsync(), 80));
         buttons.Controls.Add(UiHelper.Button("Güncelle", async (_, _) => await UpdateAsync(), 90));
-        buttons.Controls.Add(UiHelper.Button("Pasifleştir", async (_, _) => await DeactivateAsync(), 100));
+        buttons.Controls.Add(UiHelper.Button("Sil (Pasifleştir)", async (_, _) => await DeactivateAsync(), 130));
         buttons.Controls.Add(UiHelper.Button("Yenile", async (_, _) => await LoadAsync(), 80));
         editor.Controls.Add(buttons, 1, 5);
 
@@ -120,7 +120,7 @@ public class SuppliersForm : BaseForm
     {
         if (_selectedId is null)
             throw new ValidationException("Önce listeden bir tedarikçi seçin.");
-        if (!UiHelper.Confirm(this, "Tedarikçi pasifleştirilsin mi?"))
+        if (!UiHelper.Confirm(this, "Tedarikçi silinsin mi? Kayıt fiziksel olarak silinmez; pasifleştirilir ve geçmiş ürünler korunur."))
             return;
 
         await _service.SetActiveAsync(_selectedId.Value, false);

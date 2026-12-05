@@ -42,7 +42,7 @@ public class ProductsForm : BaseForm
         toolbar.Controls.Add(_search);
         toolbar.Controls.Add(UiHelper.Button("Yeni", async (_, _) => await OpenEditorAsync(null), 90));
         toolbar.Controls.Add(UiHelper.Button("Düzenle", async (_, _) => await EditSelectedAsync(), 100));
-        toolbar.Controls.Add(UiHelper.Button("Pasifleştir", async (_, _) => await DeactivateAsync(), 110));
+        toolbar.Controls.Add(UiHelper.Button("Sil (Pasifleştir)", async (_, _) => await DeactivateAsync(), 140));
         toolbar.Controls.Add(UiHelper.Button("Yenile", async (_, _) => await LoadAsync(), 90));
 
         _grid = UiHelper.Grid(out _view);
@@ -112,7 +112,7 @@ public class ProductsForm : BaseForm
         if (id is null)
             return;
 
-        if (!UiHelper.Confirm(this, "Seçilen ürün pasifleştirilsin mi? Geçmiş satışlar korunur."))
+        if (!UiHelper.Confirm(this, "Seçilen ürün silinsin mi? Kayıt fiziksel olarak silinmez; pasifleştirilir ve geçmiş satışlar korunur."))
             return;
 
         await _products.SetActiveAsync(id.Value, false);
