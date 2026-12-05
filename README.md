@@ -212,6 +212,7 @@ YMH219-AktarOtomasyonu/
   docs/
     MIMARI.md
     RAPOR.md
+    SUNUM.md
     screenshots/
   src/
     Aktar.Core/       entities, enums, dtos, interfaces, exceptions
