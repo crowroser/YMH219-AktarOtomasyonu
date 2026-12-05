@@ -190,6 +190,14 @@ Proje geliştirilirken kod üretimi ve dokümantasyon desteği için yapay zekâ
 
 Ekran görüntüleri: [`docs/screenshots/`](docs/screenshots/)
 
+### Giriş ekranı
+
+![Giriş ekranı](docs/screenshots/login.png)
+
+### Yönetim paneli
+
+![Yönetim paneli](docs/screenshots/main.png)
+
 ---
 
 ## 7. Bilinen sınırlamalar
