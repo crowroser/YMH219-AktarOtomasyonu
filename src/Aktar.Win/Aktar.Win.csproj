@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
+    <PackageReference Include="DevExpress.Win" Version="25.1.5" />
+    <PackageReference Include="DevExpress.Win.Charts" Version="25.1.5" />
+    <PackageReference Include="DevExpress.Win.Reporting" Version="25.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aktar.Business\Aktar.Business.csproj" />
+    <ProjectReference Include="..\Aktar.Data\Aktar.Data.csproj" />
+    <ProjectReference Include="..\Aktar.Core\Aktar.Core.csproj" />
+  </ItemGroup>
+
+</Project>
