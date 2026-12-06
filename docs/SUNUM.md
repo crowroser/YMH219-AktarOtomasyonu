@@ -3,6 +3,7 @@
 **Proje:** Aktar Otomasyonu
 **Öğrenci:** Muhammed Fatih Gülcü — 220541125
 **Süre önerisi:** 8–10 dakika sunum + 5 dakika demo
+**Sunum dosyası:** [Aktar-Sunum.pptx](Aktar-Sunum.pptx) · [PDF](Aktar-Sunum.pdf) (12 slayt)
 
 ---
 

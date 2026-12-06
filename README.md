@@ -189,6 +189,7 @@ Proje geliştirilirken kod üretimi ve dokümantasyon desteği için yapay zekâ
 | Yapay Zekâ | LLM soru-cevap ve ML.NET satış tahmini |
 
 Ekran görüntüleri: [`docs/screenshots/`](docs/screenshots/)
+Sunum dosyası: [`docs/Aktar-Sunum.pptx`](docs/Aktar-Sunum.pptx) · [`PDF`](docs/Aktar-Sunum.pdf)
 
 ### Giriş ekranı
 
@@ -221,6 +222,8 @@ YMH219-AktarOtomasyonu/
     MIMARI.md
     RAPOR.md
     SUNUM.md
+    Aktar-Sunum.pptx
+    Aktar-Sunum.pdf
     screenshots/
   src/
     Aktar.Core/       entities, enums, dtos, interfaces, exceptions

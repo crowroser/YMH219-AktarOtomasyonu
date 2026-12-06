@@ -48,7 +48,7 @@ Proje Visual Studio 2026 ile uyumludur; `dotnet` CLI ile de derlenip çalıştı
 
 ### 3.1 Varlık-ilişki modeli
 
-Sistemde 10 tablo bulunur: `Categories`, `Suppliers`, `Products`, `StockMovements`, `People` (Customer + Employee, TPH), `Sales`, `SaleItems`, `Payments`, `RecipeItems`.
+Sistemde 9 uygulama tablosu bulunur: `Categories`, `Suppliers`, `Products`, `StockMovements`, `People` (Customer + Employee, TPH), `Sales`, `SaleItems`, `Payments`, `RecipeItems`.
 
 ```mermaid
 erDiagram
@@ -128,7 +128,7 @@ Toplam hiçbir zaman formdan doğrudan yazılmaz; her zaman kalemlerden hesaplan
 
 ## 5. Uygulama tanıtımı (ekranlar)
 
-> Ekran görüntüleri `docs/screenshots/` klasörüne eklenmiştir. Uygulama çalışırken alınan görüntülerde DevExpress deneme filigranı bulunabilir.
+> Ekran görüntüleri `docs/screenshots/` klasörüne, 12 slaytlık anlatım `docs/Aktar-Sunum.pptx` dosyasına eklenmiştir. Uygulama çalışırken alınan görüntülerde DevExpress deneme filigranı bulunabilir.
 
 | Ekran | Açıklama |
 | --- | --- |
