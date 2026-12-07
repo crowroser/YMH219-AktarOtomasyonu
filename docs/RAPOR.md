@@ -62,6 +62,19 @@ erDiagram
     Sales      ||--o| Payments : ödeme
 ```
 
+İlişkilerin kardinalite ve iş anlamı:
+
+| İlişki | Tür | Açıklama |
+| --- | --- | --- |
+| `Categories` → `Products` | 1-N | Her ürün bir kategoriye bağlıdır; kategori pasifleştirilse de geçmiş ürünler korunur. |
+| `Suppliers` → `Products` | 1-N | Ürünün tedarikçisi; pasif tedarikçi yeni ürün kaydında seçilemez. |
+| `Products` → `StockMovements` | 1-N | Manuel stok giriş/çıkışı ve satış kaynaklı hareketler aynı tabloda izlenir. |
+| `Products` → `SaleItems` | 1-N | Satış kalemi, ürünü ve satış anındaki birim fiyatı taşır. |
+| `Products` → `RecipeItems` | 1-N | Karışım ürününün malzeme reçetesi; satırda karışım ve malzeme ürünü birlikte tutulur. |
+| `People` → `Sales` | 1-N | Satıştaki müşteri ve personel; TPH nedeniyle tek `People` tablosundan gelir. |
+| `Sales` → `SaleItems` | 1-N | Fiş kalemleri; `(SaleId, ProductId)` çifti tekildir. |
+| `Sales` → `Payments` | 1-1 | Fiş başına tek ödeme kaydı; yöntem ve tutar saklanır. |
+
 ### 3.2 Tasarım kararları
 
 1. **Soft delete:** Ürün, kategori, tedarikçi ve müşteri fiziksel olarak silinmez; `IsActive = false` yapılır. Böylece geçmiş satış fişleri bozulmaz.
@@ -143,6 +156,10 @@ Toplam hiçbir zaman formdan doğrudan yazılmaz; her zaman kalemlerden hesaplan
 | **Raporlar** | Günlük satış ve en çok satanlar; PDF/Excel dışa aktarma. |
 | **Yapay Zekâ** | LLM soru-cevap (anahtar varsa) ve ML.NET satış tahmini. |
 
+### 5.1 Ekran görüntüleri
+
+![Yönetim paneli — DevExpress Ribbon, günlük ciro kartları, GridControl ve ChartControl](screenshots/main.png)
+
 ---
 
 ## 6. Yapay zekâ entegrasyonu
@@ -207,6 +224,4 @@ Proje sonunda; katmanlı mimariye sahip, DevExpress arayüzlü, SQLite veritaban
 
 ---
 
-### Ek: AI kullanım beyanı
-
-Bu projede kod üretimi, hata ayıklama ve dokümantasyon taslağı için yapay zekâ araçlarından yararlanılmıştır. Üretilen kod; mimari, iş kuralları, güvenlik (parola hash'i, sır yönetimi) ve testler açısından proje sahibi tarafından incelenmiş ve doğrulanmıştır. Tıbbi tavsiye üretilmemesi için uygulama istemine ve arayüze uyarı eklenmiştir.
+**Ek: AI kullanım beyanı.** Kod üretimi, hata ayıklama ve dokümantasyon desteği için yapay zekâ araçlarından yararlanılmıştır. Mimari, iş kuralları, güvenlik (parola hash'i, sır yönetimi) ve testler proje sahibi tarafından doğrulanmıştır; uygulama tıbbi tavsiye üretmez.

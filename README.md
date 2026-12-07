@@ -190,6 +190,7 @@ Proje geliştirilirken kod üretimi ve dokümantasyon desteği için yapay zekâ
 
 Ekran görüntüleri: [`docs/screenshots/`](docs/screenshots/)
 Sunum dosyası: [`docs/Aktar-Sunum.pptx`](docs/Aktar-Sunum.pptx) · [`PDF`](docs/Aktar-Sunum.pdf)
+Rapor: [`docs/RAPOR.pdf`](docs/RAPOR.pdf) · [`DOCX`](docs/RAPOR.docx) · [`Markdown`](docs/RAPOR.md)
 
 ### Giriş ekranı
 
@@ -220,7 +221,9 @@ YMH219-AktarOtomasyonu/
   README.md
   docs/
     MIMARI.md
-    RAPOR.md
+    RAPOR.md            rapor kaynağı (Markdown)
+    RAPOR.docx          teslim edilebilir Word raporu
+    RAPOR.pdf           teslim edilebilir PDF raporu
     SUNUM.md
     Aktar-Sunum.pptx
     Aktar-Sunum.pdf
