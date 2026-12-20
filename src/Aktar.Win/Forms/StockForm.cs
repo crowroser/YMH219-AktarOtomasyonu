@@ -15,7 +15,7 @@ public class StockForm : BaseForm
     private readonly IStockService _stock;
     private readonly IProductService _products;
 
-    private readonly LookUpEdit _product = new() { Dock = DockStyle.Fill };
+    private readonly LookUpEdit _product = new() { Dock = DockStyle.Fill, Properties = { NullText = "Seçiniz" } };
     private readonly SpinEdit _quantity = UiHelper.Spin(0m, 1_000_000m, 0m, 1m, 3);
     private readonly TextEdit _note = UiHelper.Text();
     private readonly ComboBoxEdit _reason = UiHelper.Combo(new[] { "Düzeltme", "İade", "Fire" });

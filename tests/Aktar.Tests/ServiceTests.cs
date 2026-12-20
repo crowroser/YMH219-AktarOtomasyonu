@@ -172,4 +172,28 @@ public class ServiceTests
         Assert.Equal(1, summary.TodaySaleCount);
         Assert.Contains(summary.TopProducts, p => p.ProductId == product.Id && p.Revenue == 100m);
     }
+
+    [Fact]
+    public async Task SalesForecast_TrainedOnTrend_ReturnsReasonableNextDay()
+    {
+        await using var db = new TestDatabase();
+        var (_, employee, product) = await db.SeedBasicAsync(stock: 100_000, unitPrice: 1m);
+
+        var today = DateTime.Today;
+        for (var i = 0; i < 10; i++)
+        {
+            var sale = new Sale(employee, soldAt: today.AddDays(-9 + i));
+            sale.AddItem(product, 1000 + (i * 100)); // 1.000 → 1.900 TL artan seri
+            sale.Complete();
+            db.Context.Sales.Add(sale);
+        }
+        await db.Context.SaveChangesAsync();
+
+        var service = new SalesForecastService(db.Context);
+        var forecast = await service.ForecastNextDayAsync();
+
+        Assert.True(forecast.HasEnoughData);
+        Assert.Equal(today.AddDays(1), forecast.ForDate);
+        Assert.InRange(forecast.PredictedRevenue, 1850m, 2050m);
+    }
 }

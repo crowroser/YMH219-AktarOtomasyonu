@@ -24,8 +24,8 @@ public class MixtureForm : BaseForm
     private readonly IMixtureService _mixtures;
     private readonly IProductService _products;
 
-    private readonly LookUpEdit _mixture = new() { Dock = DockStyle.Fill };
-    private readonly LookUpEdit _ingredient = new() { Dock = DockStyle.Fill };
+    private readonly LookUpEdit _mixture = new() { Dock = DockStyle.Fill, Properties = { NullText = "Seçiniz" } };
+    private readonly LookUpEdit _ingredient = new() { Dock = DockStyle.Fill, Properties = { NullText = "Seçiniz" } };
     private readonly SpinEdit _quantity = UiHelper.Spin(0.001m, 1_000_000m, 0m, 1m, 3);
     private readonly Label _priceLabel;
     private readonly GridControl _grid;

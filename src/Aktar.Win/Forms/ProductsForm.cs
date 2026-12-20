@@ -66,7 +66,8 @@ public class ProductsForm : BaseForm
 
     private void ApplyFilter()
     {
-        var term = _search.Text.Trim();
+        // TextEdit.Text, değer boşken NullText yer tutucusunu döndürür; gerçek değer EditValue'dadır.
+        var term = (_search.EditValue as string)?.Trim() ?? string.Empty;
         var rows = _all
             .Where(p => string.IsNullOrWhiteSpace(term)
                         || p.Name.Contains(term, StringComparison.OrdinalIgnoreCase)

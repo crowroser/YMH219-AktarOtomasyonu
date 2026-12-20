@@ -18,8 +18,8 @@ public class ProductEditForm : BaseForm
     private readonly Product? _product;
 
     private readonly TextEdit _name = UiHelper.Text();
-    private readonly LookUpEdit _category = new() { Dock = DockStyle.Fill };
-    private readonly LookUpEdit _supplier = new() { Dock = DockStyle.Fill };
+    private readonly LookUpEdit _category = new() { Dock = DockStyle.Fill, Properties = { NullText = "Seçiniz" } };
+    private readonly LookUpEdit _supplier = new() { Dock = DockStyle.Fill, Properties = { NullText = "Seçiniz" } };
     private readonly ComboBoxEdit _kind;
     private readonly ComboBoxEdit _unit;
     private readonly SpinEdit _price;

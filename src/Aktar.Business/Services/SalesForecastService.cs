@@ -18,7 +18,6 @@ public class SalesForecastService : ISalesForecastService
 
     public async Task<SalesForecast> ForecastNextDayAsync(CancellationToken cancellationToken = default)
     {
-        var tomorrow = DateTime.Today.AddDays(1);
         var from = DateTime.Today.AddDays(-30);
 
         var sales = await _db.Sales
@@ -34,20 +33,26 @@ public class SalesForecastService : ISalesForecastService
         if (dailyRevenue.Count < 7)
         {
             return new SalesForecast(
-                tomorrow,
+                DateTime.Today.AddDays(1),
                 0,
                 false,
                 $"Tahmin için en az 7 günlük satış gerekir. Şu an {dailyRevenue.Count} günlük veri var.");
         }
 
         var firstDay = dailyRevenue.Keys.Min();
+        var lastDay = dailyRevenue.Keys.Max();
+        var forecastDay = lastDay.AddDays(1);
+        var spanDays = Math.Max(1d, (lastDay - firstDay).TotalDays);
+        var revenueScale = Math.Max(1m, dailyRevenue.Values.Max());
+
+        // Gün indeksini [0,1] aralığına, ciroyu da aynı ölçeğe çekip SDCA'yı kararlı hale getiriyoruz.
         var rows = new List<ForecastInput>();
-        for (var date = firstDay; date <= DateTime.Today; date = date.AddDays(1))
+        for (var date = firstDay; date <= lastDay; date = date.AddDays(1))
         {
             rows.Add(new ForecastInput
             {
-                DayIndex = (float)(date - firstDay).TotalDays,
-                Revenue = (float)dailyRevenue.GetValueOrDefault(date, 0m)
+                DayIndex = (float)((date - firstDay).TotalDays / spanDays),
+                Revenue = (float)(dailyRevenue.GetValueOrDefault(date, 0m) / revenueScale)
             });
         }
 
@@ -56,21 +61,21 @@ public class SalesForecastService : ISalesForecastService
 
         var pipeline = mlContext.Transforms
             .Concatenate("Features", nameof(ForecastInput.DayIndex))
-            .Append(mlContext.Regression.Trainers.Sdca(
+            .Append(mlContext.Regression.Trainers.OnlineGradientDescent(
                 labelColumnName: nameof(ForecastInput.Revenue),
-                maximumNumberOfIterations: 300));
+                numberOfIterations: 5000));
 
         var model = pipeline.Fit(data);
         var engine = mlContext.Model.CreatePredictionEngine<ForecastInput, ForecastOutput>(model);
         var prediction = engine.Predict(new ForecastInput
         {
-            DayIndex = (float)(tomorrow - firstDay).TotalDays
+            DayIndex = (float)((forecastDay - firstDay).TotalDays / spanDays)
         });
 
-        var value = Math.Max(0m, (decimal)prediction.Revenue);
+        var value = Math.Max(0m, (decimal)prediction.Revenue * revenueScale);
 
         return new SalesForecast(
-            tomorrow,
+            forecastDay,
             Numbers.RoundMoney(value),
             true,
             $"{dailyRevenue.Count} günlük satıştan ML.NET regresyonu ile tahmin edildi.");

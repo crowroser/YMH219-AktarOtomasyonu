@@ -28,10 +28,10 @@ public class SaleForm : BaseForm
     private readonly ICustomerService _customers;
     private readonly IRecommendationService _recommendations;
 
-    private readonly LookUpEdit _product = new() { Dock = DockStyle.Fill };
+    private readonly LookUpEdit _product = new() { Dock = DockStyle.Fill, Properties = { NullText = "Seçiniz" } };
     private readonly SpinEdit _quantity = UiHelper.Spin(0.001m, 100_000m, 100m, 10m, 3);
     private readonly Label _stockInfo = new() { AutoSize = true, ForeColor = Color.DimGray };
-    private readonly LookUpEdit _customer = new() { Dock = DockStyle.Fill };
+    private readonly LookUpEdit _customer = new() { Dock = DockStyle.Fill, Properties = { NullText = "Seçiniz" } };
     private readonly SpinEdit _discount = UiHelper.Spin(0m, 1_000_000m, 0m, 1m, 2);
     private readonly ComboBoxEdit _payment = UiHelper.Combo(new[] { "Nakit", "Kart" });
     private readonly Label _subTotalLabel;
