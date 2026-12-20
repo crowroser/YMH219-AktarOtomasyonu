@@ -23,7 +23,7 @@ Uygulama; kategoriler, tedarikçiler, ürünler, müşteriler, stok hareketleri,
 - **ML.NET** ile günlük ciro tahmini ve geçmiş sepetlerden ürün önerisi
 - **Opsiyonel bulut LLM** asistanı (anahtar yoksa uygulama çalışmaya devam eder)
 - Dashboard grafikleri, günlük satış ve en çok satan raporları, PDF/Excel dışa aktarma
-- 18 otomatik test (domain, servis, veritabanı seed entegrasyonu)
+- 19 otomatik test (domain, servis, veritabanı seed entegrasyonu)
 
 ---
 
@@ -35,7 +35,7 @@ Uygulama; kategoriler, tedarikçiler, ürünler, müşteriler, stok hareketleri,
 | Arayüz | **DevExpress WinForms 25.1.5** (GridControl, ChartControl, RibbonControl, PrintingSystem, XtraForm) |
 | Veritabanı | **SQLite** (`Microsoft.EntityFrameworkCore.Sqlite` 8.0.11) |
 | ORM | EF Core 8 Code First + Migration |
-| Yapay zekâ | **ML.NET 3.0.1** (SDCA regresyon) + opsiyonel OpenAI uyumlu LLM (`HttpClient`) |
+| Yapay zekâ | **ML.NET 3.0.1** (`OnlineGradientDescent` regresyon) + opsiyonel OpenAI uyumlu LLM (`HttpClient`) |
 | Bağımlılık enjeksiyonu | `Microsoft.Extensions.DependencyInjection` 8.0.1 |
 | Test | xUnit 2.9, SQLite in-memory |
 | Sürüm kontrolü | Git + GitHub |
@@ -97,7 +97,7 @@ Visual Studio ile açmak için `YMH219.AktarOtomasyonu.sln` dosyasını çift t�
 dotnet test tests/Aktar.Tests/Aktar.Tests.csproj
 ```
 
-Beklenen sonuç: **18 test başarılı**.
+Beklenen sonuç: **19 test başarılı**.
 
 ---
 
@@ -146,7 +146,7 @@ Tam şema ve sınıf diyagramı için: [`docs/MIMARI.md`](docs/MIMARI.md)
 
 ### ML.NET — yerel ve anahtarsız
 
-1. **Satış tahmini:** son 30 günün günlük cirosundan SDCA regresyonu ile ertesi gün tahmini. Yetersiz veride “en az 7 günlük satış gerekir” uyarısı verir.
+1. **Satış tahmini:** son 30 günün tamamlanmış fişlerinden günlük ciro serisi çıkarılır; gün indeksi ve ciro [0, 1] aralığına ölçeklenip `OnlineGradientDescent` regresyonu (5.000 iterasyon) ile ertesi gün tahmini üretilir. En az 7 günlük veri gerekir; yetersiz veride “en az 7 günlük satış gerekir” uyarısı verilir.
 2. **Ürün önerisi:** son 90 günün fişlerinde birlikte geçen ürünleri sayan market-basket analizi. Satış ekranında “Bununla birlikte satın alınır” listesi olarak gösterilir.
 
 ### Bulut LLM — opsiyonel
@@ -209,6 +209,8 @@ Rapor: [`docs/RAPOR.pdf`](docs/RAPOR.pdf) · [`DOCX`](docs/RAPOR.docx) · [`Mark
 - SQLite tek kullanıcılı masaüstü kullanım için uygundur; çok şubeli senkronizasyon desteklenmez.
 - DevExpress lisansı yoksa bileşenler deneme modunda çalışır ve filigran gösterebilir.
 - Müşteri sadakat puanı şu an kazanım amaçlıdır; satış sırasında otomatik puan harcama ekranı yoktur.
+- Rol bilgisi veritabanında saklanır (Yönetici / Kasiyer) ancak menü ve ekran bazlı yetkilendirme henüz uygulanmadı.
+- Kurulum paketi (.exe) henüz üretilmedi; uygulama kaynaktan `dotnet run` ile çalıştırılır (plan: self-contained publish + kurulum sihirbazı).
 
 ---
 
