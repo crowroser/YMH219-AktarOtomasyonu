@@ -229,7 +229,9 @@ YMH219-AktarOtomasyonu/
     SUNUM.md
     Aktar-Sunum.pptx
     Aktar-Sunum.pdf
-    screenshots/
+    diagrams/           Gantt, Use-Case, Class, Sequence, Activity, ER (PNG)
+    screenshots/        14 formun tamamı (DevExpress deneme lisansı filigranlı olabilir)
+    outputs/            örnek PDF / Excel rapor çıktıları
   src/
     Aktar.Core/       entities, enums, dtos, interfaces, exceptions
     Aktar.Data/       DbContext, repository, unit of work, seed, migrations
