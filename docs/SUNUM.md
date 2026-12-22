@@ -6,6 +6,7 @@
 **Sunum tarihi:** 23.12.2026
 **Önerilen süre:** 12–15 dakika sunum + 3–5 dakika canlı demo
 **Sunum dosyası:** [Aktar-Sunum.pptx](Aktar-Sunum.pptx) · [PDF](Aktar-Sunum.pdf) (26 slayt, 16:9)
+**Tablet için konuşmacı notları:** [Aktar-Sunum-Notlar.pdf](Aktar-Sunum-Notlar.pdf) (5 sayfa, tüm slayt notları)
 
 > Slayt sırası öğretmenin `NTP-Rapor Dosyası.docx` şablonundaki bölümleri izler:
 > Giriş → Proje Planı → Proje Gerçekleştirilmesi → Projede Öngörülen Eksiklikler → Proje Teslim → Sonuç → Kaynaklar.
